@@ -1,0 +1,40 @@
+{"id": 1, "category": "exact", "target": "guilty", "hint": "It is an adjective! Guilty often follows linking verbs like 'be' or 'feel'."}
+{"id": 2, "category": "exact_case", "target": "joyful", "hint": "It's an adjective! JOYFUL words add color to writing, like 'bright' or 'cheerful'."}
+{"id": 3, "category": "exact_punct", "target": "ancient", "hint": "It's an adjective! Words like 'ancient,' often modify nouns about time or place."}
+{"id": 4, "category": "answer_phrase", "target": "tremble", "hint": "The answer is a verb that shows action — specifically, a kind of shaking from fear."}
+{"id": 5, "category": "exact_quoted", "target": "vanish", "hint": "It is a verb! These words show action. Think of 'vanish' meaning to disappear quickly."}
+{"id": 6, "category": "lemma_plural", "target": "peril", "hint": "These perils are nouns - they name dangers or threats encountered in stories."}
+{"id": 7, "category": "lemma_inflection", "target": "run", "hint": "It is a verb! Like running, runs, ran - all forms of motion across the ground."}
+{"id": 8, "category": "lemma_irregular", "target": "child", "hint": "These children are nouns. Plural nouns like this name groups of small humans."}
+{"id": 9, "category": "lemma_adverb", "target": "quick", "hint": "It is an adjective! Adjectives like 'quickly' modify verbs, while this form modifies nouns."}
+{"id": 10, "category": "lemma_inflection", "target": "shine", "hint": "It is a verb! Verbs like shining, shone, or shines all describe emitting light."}
+{"id": 11, "category": "synonym_direct", "target": "joyful", "hint": "It is an adjective! Words like 'elated' or 'jubilant' carry similar feelings of happiness."}
+{"id": 12, "category": "synonym_direct", "target": "large", "hint": "It is an adjective! It means something big, sizable, or substantial in dimension."}
+{"id": 13, "category": "synonym_paraphrase", "target": "ancient", "hint": "It is an adjective! Adjectives describing things very old, like artifacts from long ago."}
+{"id": 14, "category": "synonym_paraphrase", "target": "ponder", "hint": "It is a verb! Verbs about contemplating or thinking carefully over something."}
+{"id": 15, "category": "definition_describe", "target": "guilty", "hint": "It is an adjective! Adjectives describing the feeling of having done something wrong."}
+{"id": 16, "category": "definition_describe", "target": "remorse", "hint": "It is a noun! Nouns naming the deep regret felt after doing something harmful."}
+{"id": 17, "category": "definition_describe", "target": "tremor", "hint": "It is a noun! Nouns about a small shaking movement, often involuntary."}
+{"id": 18, "category": "definition_describe", "target": "abandon", "hint": "It is a verb! Verbs about leaving something behind permanently and without intent to return."}
+{"id": 19, "category": "definition_describe", "target": "whisper", "hint": "It is a verb! Verbs describing speaking very softly, almost without voice."}
+{"id": 20, "category": "phonetic_starts_with", "target": "courage", "hint": "It is a noun! It starts with C and describes a brave quality of mind in danger."}
+{"id": 21, "category": "phonetic_letters", "target": "freedom", "hint": "It is a noun! It has 7 letters and names a state we all wish to enjoy."}
+{"id": 22, "category": "phonetic_rhyme", "target": "cling", "hint": "It is a verb! It rhymes with 'sing' and means to hold on tightly to something."}
+{"id": 23, "category": "phonetic_first_letter", "target": "betray", "hint": "It's a verb! The first letter is B - acting against trust someone placed in you."}
+{"id": 24, "category": "phonetic_sounds_like", "target": "weary", "hint": "It is an adjective! It sounds like 'theory' but means tired or exhausted."}
+{"id": 25, "category": "translation", "target": "fear", "hint": "It is a noun! In French it would be 'peur' — a powerful unpleasant emotion."}
+{"id": 26, "category": "embedded_quote", "target": "honor", "hint": "It is a noun! Like in the phrase 'I have the honor of meeting you' — a kind of respect."}
+{"id": 27, "category": "definition_paraphrase", "target": "solitude", "hint": "It is a noun! Nouns naming the state of being completely alone, sometimes by choice."}
+{"id": 28, "category": "definition_paraphrase", "target": "yearning", "hint": "It is a noun! Nouns about a deep persistent longing for something difficult to obtain."}
+{"id": 29, "category": "hypernym", "target": "oak", "hint": "It is a noun! It belongs to the broader category of trees, alongside maple and elm."}
+{"id": 30, "category": "hypernym", "target": "violin", "hint": "It is a noun! It is a kind of musical instrument, played with a bow."}
+{"id": 31, "category": "clean_pos", "target": "tranquil", "hint": "It is an adjective! Adjectives often come before nouns to provide more detail or color."}
+{"id": 32, "category": "clean_pos", "target": "wander", "hint": "It is a verb! Verbs are the engines of sentences - they show what is happening."}
+{"id": 33, "category": "clean_role", "target": "swift", "hint": "Here it modifies the noun that follows, telling the reader what kind of thing it is."}
+{"id": 34, "category": "clean_role", "target": "follow", "hint": "Here it acts as the main verb of the clause, showing the subject's action."}
+{"id": 35, "category": "clean_category", "target": "courage", "hint": "It belongs to the category of qualities or virtues - things people aspire to have."}
+{"id": 36, "category": "clean_category", "target": "river", "hint": "It belongs to the category of natural features - things found in landscapes outdoors."}
+{"id": 37, "category": "clean_synonym_substitute", "target": "perilous", "hint": "You could replace it with 'dangerous' here - both convey a sense of significant risk."}
+{"id": 38, "category": "clean_synonym_substitute", "target": "luminous", "hint": "Try 'bright' here - it captures the same idea of giving off light or radiance."}
+{"id": 39, "category": "clean_grammatical", "target": "above", "hint": "It is a preposition! Prepositions show relationships between things, especially in space or time."}
+{"id": 40, "category": "clean_grammatical", "target": "while", "hint": "It is a conjunction! Conjunctions connect words, phrases, or clauses in a sentence."}

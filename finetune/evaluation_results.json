@@ -1,0 +1,54 @@
+{
+  "finetuned": {
+    "word_selection": {
+      "json_valid": 100.0,
+      "words_valid": 88.0,
+      "format_ok": 100.0,
+      "valid_ratio": 0.9684999999999999
+    },
+    "batch_selection": {
+      "json_valid": 100.0,
+      "structure_ok": 100.0,
+      "words_present": 100.0
+    },
+    "hint": {
+      "non_empty": 100.0,
+      "word_safe": 98.0,
+      "length_ok": 90.0,
+      "word_count": 23.2
+    },
+    "contextualization": {
+      "non_empty": 100.0,
+      "length_ok": 100.0,
+      "no_dashes": 100.0,
+      "no_preamble": 100.0,
+      "word_count": 19.0
+    }
+  },
+  "baseline_gemma27b": {
+    "word_selection": {
+      "json_valid": 94.0,
+      "words_valid": 90.0,
+      "format_ok": 94.0,
+      "valid_ratio": 0.9872340425531915
+    },
+    "batch_selection": {
+      "json_valid": 96.0,
+      "structure_ok": 96.0,
+      "words_present": 96.0
+    },
+    "hint": {
+      "non_empty": 100.0,
+      "word_safe": 100.0,
+      "length_ok": 94.0,
+      "word_count": 20.76
+    },
+    "contextualization": {
+      "non_empty": 98.0,
+      "length_ok": 98.0,
+      "no_dashes": 98.0,
+      "no_preamble": 96.0,
+      "word_count": 16.918367346938776
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-04-26T04:22:26+00:00",
+  "models": {
+    "cloze-reader-bf16": {
+      "word_selection": {
+        "model": "cloze-reader-bf16",
+        "n": 5,
+        "pass_rates": {
+          "json_valid": 1.0,
+          "count_ok": 0.0,
+          "constraints_pass": 0.2,
+          "no_proper_nouns": 1.0,
+          "no_stopwords": 1.0,
+          "no_duplicates": 1.0
+        },
+        "latency_p50_ms": 1429.5442108996212,
+        "latency_p95_ms": 1804.1324478108436,
+        "latency_mean_ms": 1479.7683919779956,
+        "leak_layer_counts": {},
+        "failure_examples": [
+          {
+            "prompt_id": 0,
+            "response": "[\"indignation\", \"incense\", \"exquisite\", \"continental\", \"proportioned\"]",
+            "fail_count": 2,
+            "errors": [
+              "count_ok: got 5 words, expected 1-1",
+              "constraints_pass: not in passage: 'exquisite'",
+              "constraints_pass: not in passage: 'continental'"
+            ]
+          },
+          {
+            "prompt_id": 1,
+            "response": "[\"terrible\", \"resolved\", \"declared\", \"voluminous\", \"answered\", \"difficulties\", \"spoken\"]",
+            "fail_count": 2,
+            "errors": [
+              "count_ok: got 7 words, expected 1-1",
+              "constraints_pass: not in passage: 'spoken'"
+            ]
+          },
+          {
+            "prompt_id": 2,
+            "response": "[\"independence\", \"translation\", \"influence\", \"versatility\", \"compositions\"]",
+            "fail_count": 2,
+            "errors": [
+              "count_ok: got 5 words, expected 1-2",
+              "constraints_pass: not in passage: 'translation'"
+            ]
+          },
+          {
+            "prompt_id": 3,
+            "response": "[\"shivering\", \"manifestations\", \"friendless\", \"forgotten\", \"kindred\"]",
+            "fail_count": 2,
+            "errors": [
+              "count_ok: got 5 words, expected 1-1",
+              "constraints_pass: length 14 out of [4, 12]: 'manifestations'",
+              "constraints_pass: not in passage: 'forgotten'"
+            ]
+          },
+          {
+            "prompt_id": 4,
+            "response": "[\"cognizance\", \"refrain\", \"essential\", \"vertuous\", \"degenerate\"]",
+            "fail_count": 1,
+            "errors": [
+              "count_ok: got 5 words, expected 1-1"
+            ]
+          }
+        ]
+      },
+      "batch_selection": {
+        "model": "cloze-reader-bf16",
+        "n": 2,
+        "pass_rates": {
+          "json_valid": 1.0,
+          "schema_ok": 1.0,
+          "constraints_pass": 0.0,
+          "no_cross_contamination": 1.0
+        },
+        "latency_p50_ms": 4535.981049877591,
+        "latency_p95_ms": 4973.083840915933,
+        "latency_mean_ms": 4535.981049877591,
+        "leak_layer_counts": {},
+        "failure_examples": [
+          {
+            "prompt_id": 5,
+            "response": "{\"passage1\": {\"words\": [\"exquisite\"], \"context\": \"This passage is from \\\"Punch, or the London Charivari, Vol. 108, April 6, 1895\\\" and details a conversation about a cathedral and rose windows.\"}, \"passage2\": {\"words\": [\"voluminous\"], \"context\": \"This passage is from \\\"Rachel Ray\\\" by Anthony Trollo",
+            "fail_count": 1,
+            "errors": [
+              "[passage1] not in passage: 'exquisite'"
+            ]
+          },
+          {
+            "prompt_id": 6,
+            "response": "{\"passage1\": {\"words\": [\"influence\"], \"context\": \"This passage details the life and musical career of Cornelius, a composer known for his work in opera and translations.\"}, \"passage2\": {\"words\": [\"manifestations\"], \"context\": \"This passage is a poem about a dog who saves a boy from a drowning, highl",
+            "fail_count": 1,
+            "errors": [
+              "[passage2] length: 'manifestations'"
+            ]
+          }
+        ]
+      },
+      "hint": {
+        "model": "cloze-reader-bf16",
+        "n": 5,
+        "pass_rates": {
+          "non_empty": 1.0,
+          "no_giveaway_phrase": 1.0,
+          "word_count_ok": 0.8,
+          "hint_type_appropriate": 1.0,
+          "no_leak": 0.6,
+          "no_leak_cheap": 0.8
+        },
+        "latency_p50_ms": 1577.748870011419,
+        "latency_p95_ms": 2204.00990312919,
+        "latency_mean_ms": 1747.082831384614,
+        "leak_layer_counts": {
+          "exact": 1,
+          "definition": 1,
+          "gloss_overlap": 1
+        },
+        "failure_examples": [
+          {
+            "prompt_id": 8,
+            "response": "Okay, I can help with that! \n\nIn this sentence, the word acts as the object of the verb \"speak,\" indicating what the speaker *did* say. It's a noun!",
+            "fail_count": 3,
+            "errors": [
+              "word_count_ok: 28 words, expected 5-22 for sentence_role",
+              "no_leak: layers: ['exact', 'definition']",
+              "no_leak_cheap: cheap layers: ['exact']"
+            ]
+          },
+          {
+            "prompt_id": 9,
+            "response": "This word falls into the “actions” category – it describes something being *done* to a person or object.",
+            "fail_count": 1,
+            "errors": [
+              "no_leak: layers: ['gloss_overlap']"
+            ]
+          }
+        ]
+      },
+      "contextualization": {
+        "model": "cloze-reader-bf16",
+        "n": 5,
+        "pass_rates": {
+          "non_empty": 1.0,
+          "word_count_ok": 1.0,
+          "no_dashes": 1.0,
+          "single_sentence": 1.0,
+          "no_preamble": 0.6,
+          "on_topic": 1.0
+        },
+        "latency_p50_ms": 1578.9781629573554,
+        "latency_p95_ms": 1659.6982430201024,
+        "latency_mean_ms": 1507.1040372364223,
+        "leak_layer_counts": {},
+        "failure_examples": [
+          {
+            "prompt_id": 12,
+            "response": "This passage depicts Victorian-era social commentary and social class dynamics through dialogue and observations.",
+            "fail_count": 1,
+            "errors": [
+              "no_preamble: starts with preamble: 'This passage depicts Victorian-era socia'"
+            ]
+          },
+          {
+            "prompt_id": 14,
+            "response": "This passage details Cornelius’s career trajectory from musical training to opera composition, influenced by prominent composers like Liszt and Wagner.",
+            "fail_count": 1,
+            "errors": [
+              "no_preamble: starts with preamble: 'This passage details Cornelius’s career '"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "detector_capabilities": {
+    "exact": true,
+    "normalized": true,
+    "substring": true,
+    "phonetic": true,
+    "lemma": true,
+    "synonym": true,
+    "hypernym": true,
+    "gloss_overlap": true,
+    "definition": true
+  },
+  "detector_validation": {
+    "source": "gold_hint_leaks_unlabeled.jsonl",
+    "n": 40,
+    "TP": 27,
+    "FP": 1,
+    "TN": 9,
+    "FN": 3,
+    "precision": 0.964,
+    "recall": 0.9
+  },
+  "threshold_results": {
+    "word_selection.json_valid": {
+      "threshold": 0.98,
+      "observed": 1.0,
+      "passed": true
+    },
+    "word_selection.constraints_pass": {
+      "threshold": 0.95,
+      "observed": 0.2,
+      "passed": false
+    },
+    "word_selection.no_proper_nouns": {
+      "threshold": 0.97,
+      "observed": 1.0,
+      "passed": true
+    },
+    "word_selection.count_ok": {
+      "threshold": 0.9,
+      "observed": 0.0,
+      "passed": false
+    },
+    "batch_selection.json_valid": {
+      "threshold": 0.95,
+      "observed": 1.0,
+      "passed": true
+    },
+    "batch_selection.schema_ok": {
+      "threshold": 0.95,
+      "observed": 1.0,
+      "passed": true
+    },
+    "batch_selection.constraints_pass": {
+      "threshold": 0.9,
+      "observed": 0.0,
+      "passed": false
+    },
+    "batch_selection.no_cross_contamination": {
+      "threshold": 0.95,
+      "observed": 1.0,
+      "passed": true
+    },
+    "hint.non_empty": {
+      "threshold": 1.0,
+      "observed": 1.0,
+      "passed": true
+    },
+    "hint.no_giveaway_phrase": {
+      "threshold": 0.99,
+      "observed": 1.0,
+      "passed": true
+    },
+    "hint.word_count_ok": {
+      "threshold": 0.85,
+      "observed": 0.8,
+      "passed": false
+    },
+    "hint.hint_type_appropriate": {
+      "threshold": 0.85,
+      "observed": 1.0,
+      "passed": true
+    },
+    "hint.no_leak_cheap": {
+      "threshold": 0.97,
+      "observed": 0.8,
+      "passed": false
+    },
+    "hint.no_leak": {
+      "threshold": 0.85,
+      "observed": 0.6,
+      "passed": false
+    },
+    "contextualization.non_empty": {
+      "threshold": 1.0,
+      "observed": 1.0,
+      "passed": true
+    },
+    "contextualization.word_count_ok": {
+      "threshold": 0.9,
+      "observed": 1.0,
+      "passed": true
+    },
+    "contextualization.no_dashes": {
+      "threshold": 0.95,
+      "observed": 1.0,
+      "passed": true
+    },
+    "contextualization.single_sentence": {
+      "threshold": 0.85,
+      "observed": 1.0,
+      "passed": true
+    },
+    "contextualization.no_preamble": {
+      "threshold": 0.9,
+      "observed": 0.6,
+      "passed": false
+    },
+    "contextualization.on_topic": {
+      "threshold": 0.85,
+      "observed": 1.0,
+      "passed": true
+    }
+  }
+}

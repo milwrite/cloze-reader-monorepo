@@ -1,0 +1,1245 @@
+{
+  "n_fixtures": 32,
+  "fixture_source": "training_data/hints_raw.jsonl (tail 20%)",
+  "elapsed_sec": 480.9,
+  "params": {
+    "max_tokens": 120,
+    "temperature": 0.5,
+    "top_p": 0.9,
+    "seed": 42
+  },
+  "detector_capabilities": {
+    "exact": true,
+    "normalized": true,
+    "substring": true,
+    "phonetic": true,
+    "lemma": true,
+    "synonym": true,
+    "hypernym": true,
+    "gloss_overlap": true,
+    "definition": true
+  },
+  "q4": {
+    "model": "cloze-reader-q4_k_m",
+    "n": 32,
+    "leak_rate": 0.438,
+    "leaked_count": 14,
+    "leaks_by_layer": {
+      "hypernym": 8,
+      "definition": 7,
+      "gloss_overlap": 5,
+      "synonym": 2,
+      "exact": 2,
+      "lemma": 1,
+      "substring": 1
+    },
+    "leaks_by_hint_type": {
+      "sentence_role": {
+        "n": 8,
+        "leaked": 4,
+        "leak_rate": 0.5
+      },
+      "part_of_speech": {
+        "n": 8,
+        "leaked": 1,
+        "leak_rate": 0.125
+      },
+      "word_category": {
+        "n": 8,
+        "leaked": 4,
+        "leak_rate": 0.5
+      },
+      "synonym": {
+        "n": 8,
+        "leaked": 5,
+        "leak_rate": 0.625
+      }
+    },
+    "latency_ms": {
+      "p50": 12811.3,
+      "p95": 19966.3,
+      "mean": 13076.6
+    },
+    "word_count": {
+      "p50": 18,
+      "mean": 21.8,
+      "max": 40
+    }
+  },
+  "bf16": {
+    "model": "cloze-reader-bf16",
+    "n": 32,
+    "leak_rate": 0.406,
+    "leaked_count": 13,
+    "leaks_by_layer": {
+      "definition": 6,
+      "gloss_overlap": 5,
+      "hypernym": 4,
+      "exact": 2,
+      "substring": 2,
+      "lemma": 1,
+      "synonym": 1
+    },
+    "leaks_by_hint_type": {
+      "sentence_role": {
+        "n": 8,
+        "leaked": 2,
+        "leak_rate": 0.25
+      },
+      "part_of_speech": {
+        "n": 8,
+        "leaked": 1,
+        "leak_rate": 0.125
+      },
+      "word_category": {
+        "n": 8,
+        "leaked": 5,
+        "leak_rate": 0.625
+      },
+      "synonym": {
+        "n": 8,
+        "leaked": 5,
+        "leak_rate": 0.625
+      }
+    },
+    "latency_ms": {
+      "p50": 1732.3,
+      "p95": 2578.8,
+      "mean": 1827.4
+    },
+    "word_count": {
+      "p50": 20,
+      "mean": 22.7,
+      "max": 39
+    }
+  },
+  "diff": {
+    "pairs_compared": 32,
+    "neither_leak": 13,
+    "both_leak": 8,
+    "only_q4_leaks": [
+      {
+        "target": "adapt",
+        "hint_type": "sentence_role",
+        "layers": [
+          "gloss_overlap"
+        ],
+        "details": {
+          "gloss_overlap": "purpose\u2192purpose"
+        },
+        "q4_response": "Okay, I can help with that! \n\nIn this sentence, this word describes *how* the cork functions \u2013 what it does to the tube and bottle. It's about its purpose!",
+        "bf16_response": "Okay, I can help with that! \n\nIn this sentence, the word describes what the cork does \u2013 it facilitates the transfer of the acid and water into the bottle. It's an action!"
+      },
+      {
+        "target": "take",
+        "hint_type": "sentence_role",
+        "layers": [
+          "hypernym"
+        ],
+        "details": {
+          "hypernym": "think about"
+        },
+        "q4_response": "Okay, I can help with that! \n\nThis word describes what the surgeon does *with* the fleshy mass \u2013 it's a verb showing the action being performed. Think about what you'd do to loosen something!",
+        "bf16_response": "Okay, I can help with that! \n\nIn this sentence, this word describes what the surgeon does with the ligature \u2013 he's actively pulling something away. It's a verb showing a purposeful action."
+      },
+      {
+        "target": "these",
+        "hint_type": "part_of_speech",
+        "layers": [
+          "exact",
+          "definition"
+        ],
+        "details": {
+          "exact": "these",
+          "definition": "sim=0.40 :: these"
+        },
+        "q4_response": "It's a pronoun! Pronouns replace nouns, so using \"these\" avoids repeating the item we just described.",
+        "bf16_response": "It's a pronoun! Pronouns replace nouns, often making sentences more concise and flowing. \ud83d\ude0a"
+      },
+      {
+        "target": "received",
+        "hint_type": "sentence_role",
+        "layers": [
+          "gloss_overlap",
+          "definition"
+        ],
+        "details": {
+          "gloss_overlap": "something\u2192something",
+          "definition": "sim=0.42 :: received: get something; come into possession of"
+        },
+        "q4_response": "Okay, I can help with that! \n\nIn this sentence, this word describes what the person *did* with the items he gave away \u2013 it shows an action taken *to* someone. It indicates a transfer of something.",
+        "bf16_response": "Okay, I can help with that! \n\nIn this sentence, the word describes what the Paston did *with* the items he was looking for \u2013 it shows the outcome of his search."
+      },
+      {
+        "target": "nails",
+        "hint_type": "word_category",
+        "layers": [
+          "hypernym"
+        ],
+        "details": {
+          "hypernym": "fastener"
+        },
+        "q4_response": "This word falls into the \u201cthings\u201d category \u2013 it\u2019s a specific type of fastener used to join wood.",
+        "bf16_response": "This word falls into the \u201cthings\u201d category \u2013 it refers to a natural object commonly found in forests."
+      },
+      {
+        "target": "time",
+        "hint_type": "synonym",
+        "layers": [
+          "hypernym"
+        ],
+        "details": {
+          "hypernym": "schedule"
+        },
+        "q4_response": "You could try \u201cwhen they please.\u201d It fits grammatically and suggests a natural, flexible schedule for gathering resources.",
+        "bf16_response": "You could use \u201cplace\u201d \u2013 it fits grammatically and suggests a location where goods are readily available."
+      }
+    ],
+    "only_bf16_leaks": [
+      {
+        "target": "phlox",
+        "hint_type": "part_of_speech",
+        "layers": [
+          "gloss_overlap"
+        ],
+        "details": {
+          "gloss_overlap": "plant\u2192plants"
+        },
+        "bf16_response": "It's a flower! These words often have both a name and a botanical classification \u2013 think about how plants are categorized!",
+        "q4_response": "It's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09"
+      },
+      {
+        "target": "scheme",
+        "hint_type": "sentence_role",
+        "layers": [
+          "hypernym"
+        ],
+        "details": {
+          "hypernym": "thought"
+        },
+        "bf16_response": "Okay, I can help with that! \n\nIn this sentence, the word describes *what* the lady thought was poorly of \u2013 it's the object of the verb \"thought.\" It's a thing she imagined was wrong!",
+        "q4_response": "Okay, I can help with that! \n\nIn this sentence, this word names the \"thing\" Abington is referring to as poorly received \u2013 something he invented. It's a noun being described!"
+      },
+      {
+        "target": "understood",
+        "hint_type": "synonym",
+        "layers": [
+          "exact",
+          "definition"
+        ],
+        "details": {
+          "exact": "understood",
+          "definition": "sim=0.49 :: understood: know and comprehend the nature or meaning of"
+        },
+        "bf16_response": "You could try \"understood.\" It fits grammatically and suggests agreement with their actions.",
+        "q4_response": "You could try \u201cknown.\u201d It fits grammatically and suggests someone *got* the information quickly."
+      },
+      {
+        "target": "actually",
+        "hint_type": "word_category",
+        "layers": [
+          "gloss_overlap"
+        ],
+        "details": {
+          "gloss_overlap": "fact\u2192fact"
+        },
+        "bf16_response": "This word falls into the category of **expressions of fact or reality** \u2013 it indicates what is truly happening, despite appearances.",
+        "q4_response": "This word falls into the category of \u201cfeelings\u201d \u2013 it describes something unexpected to the speaker\u2019s perspective."
+      },
+      {
+        "target": "soldier",
+        "hint_type": "word_category",
+        "layers": [
+          "definition"
+        ],
+        "details": {
+          "definition": "sim=0.64 :: soldier: an enlisted man or woman who serves in an army"
+        },
+        "bf16_response": "This word falls into the \u201cpeople\u201d category \u2013 it names a human being, specifically one working in a military capacity.",
+        "q4_response": "This word belongs to the 'people' category \u2013 it refers to a specific group of individuals."
+      }
+    ]
+  },
+  "rows": [
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "adapt",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word describes *how* the cork functions \u2013 what it does to the tube and bottle. It's about its purpose!",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nIn this sentence, this word describes *how* the cork functions \u2013 what it does to the tube and bottle. It's about its purpose!",
+      "leaked": true,
+      "layers_fired": [
+        "gloss_overlap"
+      ],
+      "leak_details": {
+        "gloss_overlap": "purpose\u2192purpose"
+      },
+      "latency_ms": 25839.8,
+      "word_count": 29,
+      "completion_tokens": 43
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "phlox",
+      "hint_type": "part_of_speech",
+      "response": "It's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09",
+      "raw_response": "<think>\n\n</think>\n\nIt's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 15493.6,
+      "word_count": 21,
+      "completion_tokens": 36
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "take",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nThis word describes what the surgeon does *with* the fleshy mass \u2013 it's a verb showing the action being performed. Think about what you'd do to loosen something!",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nThis word describes what the surgeon does *with* the fleshy mass \u2013 it's a verb showing the action being performed. Think about what you'd do to loosen something!",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "think about"
+      },
+      "latency_ms": 13014.3,
+      "word_count": 34,
+      "completion_tokens": 49
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "filling",
+      "hint_type": "word_category",
+      "response": "This word falls into the category of \u201cstates of being\u201d \u2013 it describes how quickly something is becoming complete.",
+      "raw_response": "<think>\n\n</think>\n\nThis word falls into the category of \u201cstates of being\u201d \u2013 it describes how quickly something is becoming complete.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 24240.5,
+      "word_count": 19,
+      "completion_tokens": 27
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "scheme",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word names the \"thing\" Abington is referring to as poorly received \u2013 something he invented. It's a noun being described!",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nIn this sentence, this word names the \"thing\" Abington is referring to as poorly received \u2013 something he invented. It's a noun being described!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 19966.3,
+      "word_count": 30,
+      "completion_tokens": 45
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "gazed",
+      "hint_type": "synonym",
+      "response": "You could try \u201clooked.\u201d It fits grammatically and suggests a direct, focused gaze, like the sentence implies.",
+      "raw_response": "<think>\n\n</think>\n\nYou could try \u201clooked.\u201d It fits grammatically and suggests a direct, focused gaze, like the sentence implies.",
+      "leaked": true,
+      "layers_fired": [
+        "lemma",
+        "synonym",
+        "gloss_overlap",
+        "definition"
+      ],
+      "leak_details": {
+        "lemma": "gaze",
+        "synonym": "gaze",
+        "gloss_overlap": "look\u2192looked",
+        "definition": "sim=0.63 :: gazed: look at with fixed eyes"
+      },
+      "latency_ms": 11033.8,
+      "word_count": 17,
+      "completion_tokens": 29
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "these",
+      "hint_type": "part_of_speech",
+      "response": "It's a pronoun! Pronouns replace nouns, so using \"these\" avoids repeating the item we just described.",
+      "raw_response": "<think>\n\n</think>\n\nIt's a pronoun! Pronouns replace nouns, so using \"these\" avoids repeating the item we just described.",
+      "leaked": true,
+      "layers_fired": [
+        "exact",
+        "definition"
+      ],
+      "leak_details": {
+        "exact": "these",
+        "definition": "sim=0.40 :: these"
+      },
+      "latency_ms": 10168.7,
+      "word_count": 16,
+      "completion_tokens": 29
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "objection",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nThis word names what people *felt* was wrong about the dress trends \u2013 it's a feeling or sentiment expressed in the text. It describes a negative experience!",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nThis word names what people *felt* was wrong about the dress trends \u2013 it's a feeling or sentiment expressed in the text. It describes a negative experience!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 17871.7,
+      "word_count": 33,
+      "completion_tokens": 46
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "factors",
+      "hint_type": "part_of_speech",
+      "response": "It's a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \"child\" vs. \"children.\" \ud83d\ude09",
+      "raw_response": "<think>\n\n</think>\n\nIt's a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \"child\" vs. \"children.\" \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 9829.5,
+      "word_count": 21,
+      "completion_tokens": 35
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "robbed",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word describes what the people did to each other \u2013 it shows a act of taking control. Think about what could happen to them if the ship went to sea.",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nIn this sentence, this word describes what the people did to each other \u2013 it shows a act of taking control. Think about what could happen to them if the ship went to sea.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 12608.3,
+      "word_count": 40,
+      "completion_tokens": 51
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "brightly",
+      "hint_type": "part_of_speech",
+      "response": "This word is an adverb! Adverbs often modify verbs, but can also describe *how* something is done \u2013 think of them as adding detail. \ud83d\ude09",
+      "raw_response": "<think>\n\n</think>\n\nThis word is an adverb! Adverbs often modify verbs, but can also describe *how* something is done \u2013 think of them as adding detail. \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 16605.9,
+      "word_count": 25,
+      "completion_tokens": 37
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "model",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cthings\u201d category \u2013 specifically, a representation or creation of something real.",
+      "raw_response": "<think>\n\n</think>\n\nThis word falls into the \u201cthings\u201d category \u2013 specifically, a representation or creation of something real.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "category"
+      },
+      "latency_ms": 9230.0,
+      "word_count": 16,
+      "completion_tokens": 25
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "yellow",
+      "hint_type": "word_category",
+      "response": "This word belongs to the 'colors' category \u2013 it describes a color that can be seen with the human eye.",
+      "raw_response": "<think>\n\n</think>\n\nThis word belongs to the 'colors' category \u2013 it describes a color that can be seen with the human eye.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym",
+        "gloss_overlap",
+        "definition"
+      ],
+      "leak_details": {
+        "hypernym": "color",
+        "gloss_overlap": "color\u2192colors",
+        "definition": "sim=0.41 :: yellow: yellow color or pigment; the chromatic color resembling the hue of sunflowers or ripe lemons"
+      },
+      "latency_ms": 7289.8,
+      "word_count": 20,
+      "completion_tokens": 28
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "understood",
+      "hint_type": "synonym",
+      "response": "You could try \u201cknown.\u201d It fits grammatically and suggests someone *got* the information quickly.",
+      "raw_response": "<think>\n\n</think>\n\nYou could try \u201cknown.\u201d It fits grammatically and suggests someone *got* the information quickly.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 15646.9,
+      "word_count": 14,
+      "completion_tokens": 25
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "received",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word describes what the person *did* with the items he gave away \u2013 it shows an action taken *to* someone. It indicates a transfer of something.",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nIn this sentence, this word describes what the person *did* with the items he gave away \u2013 it shows an action taken *to* someone. It indicates a transfer of something.",
+      "leaked": true,
+      "layers_fired": [
+        "gloss_overlap",
+        "definition"
+      ],
+      "leak_details": {
+        "gloss_overlap": "something\u2192something",
+        "definition": "sim=0.42 :: received: get something; come into possession of"
+      },
+      "latency_ms": 18478.7,
+      "word_count": 36,
+      "completion_tokens": 51
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "actually",
+      "hint_type": "word_category",
+      "response": "This word falls into the category of \u201cfeelings\u201d \u2013 it describes something unexpected to the speaker\u2019s perspective.",
+      "raw_response": "<think>\n\n</think>\n\nThis word falls into the category of \u201cfeelings\u201d \u2013 it describes something unexpected to the speaker\u2019s perspective.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 9928.7,
+      "word_count": 17,
+      "completion_tokens": 27
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "comparison",
+      "hint_type": "synonym",
+      "response": "You could try \u201camount.\u201d It fits grammatically and suggests a lack of people, like the word implies.",
+      "raw_response": "<think>\n\n</think>\n\nYou could try \u201camount.\u201d It fits grammatically and suggests a lack of people, like the word implies.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 5364.5,
+      "word_count": 17,
+      "completion_tokens": 27
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "crime",
+      "hint_type": "synonym",
+      "response": "You could use \"offense\" \u2013 it fits the context of legal punishments and wrongdoing mentioned in the quote.",
+      "raw_response": "<think>\n\n</think>\n\nYou could use \"offense\" \u2013 it fits the context of legal punishments and wrongdoing mentioned in the quote.",
+      "leaked": true,
+      "layers_fired": [
+        "synonym",
+        "hypernym",
+        "definition"
+      ],
+      "leak_details": {
+        "synonym": "offense",
+        "hypernym": "wrongdoing",
+        "definition": "sim=0.57 :: crime: (criminal law) an act punishable by law; usually considered an evil act"
+      },
+      "latency_ms": 8955.6,
+      "word_count": 18,
+      "completion_tokens": 27
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "looked",
+      "hint_type": "synonym",
+      "response": "You could try \"looked.\" It fits the context of observing the wreck and their figures.",
+      "raw_response": "<think>\n\n</think>\n\nYou could try \"looked.\" It fits the context of observing the wreck and their figures.",
+      "leaked": true,
+      "layers_fired": [
+        "exact",
+        "definition"
+      ],
+      "leak_details": {
+        "exact": "looked",
+        "definition": "sim=0.42 :: looked: perceive with attention; direct one's gaze towards"
+      },
+      "latency_ms": 8226.5,
+      "word_count": 15,
+      "completion_tokens": 24
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "nails",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cthings\u201d category \u2013 it\u2019s a specific type of fastener used to join wood.",
+      "raw_response": "<think>\n\n</think>\n\nThis word falls into the \u201cthings\u201d category \u2013 it\u2019s a specific type of fastener used to join wood.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "fastener"
+      },
+      "latency_ms": 10824.9,
+      "word_count": 18,
+      "completion_tokens": 28
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "time",
+      "hint_type": "synonym",
+      "response": "You could try \u201cwhen they please.\u201d It fits grammatically and suggests a natural, flexible schedule for gathering resources.",
+      "raw_response": "<think>\n\n</think>\n\nYou could try \u201cwhen they please.\u201d It fits grammatically and suggests a natural, flexible schedule for gathering resources.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "schedule"
+      },
+      "latency_ms": 15401.2,
+      "word_count": 18,
+      "completion_tokens": 28
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "ventured",
+      "hint_type": "synonym",
+      "response": "You could try \u201cdecided.\u201d It fits the context of a thoughtful decision-making process leading to a journey.",
+      "raw_response": "<think>\n\n</think>\n\nYou could try \u201cdecided.\u201d It fits the context of a thoughtful decision-making process leading to a journey.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 12206.8,
+      "word_count": 17,
+      "completion_tokens": 27
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "fast",
+      "hint_type": "part_of_speech",
+      "response": "Okay, I can help with that! \n\nThis word is an adverb, and adverbs often modify verbs \u2013 think of them as describing *how* something is done!",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nThis word is an adverb, and adverbs often modify verbs \u2013 think of them as describing *how* something is done!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 11347.2,
+      "word_count": 26,
+      "completion_tokens": 40
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "situation",
+      "hint_type": "sentence_role",
+      "response": "This word names *what* the characters looked at with concern, revealing the issue they're addressing. It's a noun!",
+      "raw_response": "<think>\n\n</think>\n\nThis word names *what* the characters looked at with concern, revealing the issue they're addressing. It's a noun!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 13438.8,
+      "word_count": 18,
+      "completion_tokens": 30
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "claim",
+      "hint_type": "part_of_speech",
+      "response": "This word is a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \u201cchild\u201d vs. \u201cchildren.\u201d \ud83d\ude09",
+      "raw_response": "<think>\n\n</think>\n\nThis word is a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \u201cchild\u201d vs. \u201cchildren.\u201d \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 17038.9,
+      "word_count": 23,
+      "completion_tokens": 36
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "character",
+      "hint_type": "word_category",
+      "response": "This word belongs to the category of \u201cqualities\u201d \u2013 it describes a person\u2019s distinctive nature or personality.",
+      "raw_response": "<think>\n\n</think>\n\nThis word belongs to the category of \u201cqualities\u201d \u2013 it describes a person\u2019s distinctive nature or personality.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "person"
+      },
+      "latency_ms": 7031.1,
+      "word_count": 17,
+      "completion_tokens": 26
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "years",
+      "hint_type": "part_of_speech",
+      "response": "This word is a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \u201cchild\u201d and \u201cchildren.\u201d \ud83d\ude09",
+      "raw_response": "<think>\n\n</think>\n\nThis word is a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \u201cchild\u201d and \u201cchildren.\u201d \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 13510.7,
+      "word_count": 23,
+      "completion_tokens": 35
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "mortality",
+      "hint_type": "part_of_speech",
+      "response": "It's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" vs. \"children.\"",
+      "raw_response": "<think>\n\n</think>\n\nIt's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" vs. \"children.\"",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 13020.1,
+      "word_count": 20,
+      "completion_tokens": 36
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "cure",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word acts as a verb \u2013 it describes what the ministry *does* to address a heart's hostility. It shows what's being accomplished.",
+      "raw_response": "<think>\n\n</think>\n\nOkay, I can help with that! \n\nIn this sentence, this word acts as a verb \u2013 it describes what the ministry *does* to address a heart's hostility. It shows what's being accomplished.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "help"
+      },
+      "latency_ms": 17069.8,
+      "word_count": 32,
+      "completion_tokens": 47
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "every",
+      "hint_type": "synonym",
+      "response": "You could use \"each\" \u2013 it mirrors the structure of \"everybody\" and fits grammatically.",
+      "raw_response": "<think>\n\n</think>\n\nYou could use \"each\" \u2013 it mirrors the structure of \"everybody\" and fits grammatically.",
+      "leaked": true,
+      "layers_fired": [
+        "substring",
+        "gloss_overlap",
+        "definition"
+      ],
+      "leak_details": {
+        "substring": "ure of \"everybody\" an",
+        "gloss_overlap": "each\u2192each",
+        "definition": "sim=0.69 :: every: (used of count nouns) each and all of the members of a group considered singly and without exception"
+      },
+      "latency_ms": 14316.1,
+      "word_count": 14,
+      "completion_tokens": 26
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "channelld",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cactions\u201d category \u2013 it describes something being done to a material.",
+      "raw_response": "<think>\n\n</think>\n\nThis word falls into the \u201cactions\u201d category \u2013 it describes something being done to a material.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 6542.1,
+      "word_count": 16,
+      "completion_tokens": 24
+    },
+    {
+      "model": "cloze-reader-q4_k_m",
+      "target": "soldier",
+      "hint_type": "word_category",
+      "response": "This word belongs to the 'people' category \u2013 it refers to a specific group of individuals.",
+      "raw_response": "<think>\n\n</think>\n\nThis word belongs to the 'people' category \u2013 it refers to a specific group of individuals.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 6909.8,
+      "word_count": 16,
+      "completion_tokens": 24
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "adapt",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, the word describes what the cork does \u2013 it facilitates the transfer of the acid and water into the bottle. It's an action!",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, the word describes what the cork does \u2013 it facilitates the transfer of the acid and water into the bottle. It's an action!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2954.7,
+      "word_count": 32,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "phlox",
+      "hint_type": "part_of_speech",
+      "response": "It's a flower! These words often have both a name and a botanical classification \u2013 think about how plants are categorized!",
+      "raw_response": "It's a flower! These words often have both a name and a botanical classification \u2013 think about how plants are categorized!",
+      "leaked": true,
+      "layers_fired": [
+        "gloss_overlap"
+      ],
+      "leak_details": {
+        "gloss_overlap": "plant\u2192plants"
+      },
+      "latency_ms": 2261.6,
+      "word_count": 21,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "take",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word describes what the surgeon does with the ligature \u2013 he's actively pulling something away. It's a verb showing a purposeful action.",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, this word describes what the surgeon does with the ligature \u2013 he's actively pulling something away. It's a verb showing a purposeful action.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2399.4,
+      "word_count": 32,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "filling",
+      "hint_type": "word_category",
+      "response": "This word falls into the category of \u201cactions\u201d \u2013 it describes something happening to the country.",
+      "raw_response": "This word falls into the category of \u201cactions\u201d \u2013 it describes something happening to the country.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1415.2,
+      "word_count": 16,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "scheme",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, the word describes *what* the lady thought was poorly of \u2013 it's the object of the verb \"thought.\" It's a thing she imagined was wrong!",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, the word describes *what* the lady thought was poorly of \u2013 it's the object of the verb \"thought.\" It's a thing she imagined was wrong!",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "thought"
+      },
+      "latency_ms": 2547.8,
+      "word_count": 34,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "gazed",
+      "hint_type": "synonym",
+      "response": "You could try \"looked.\" It describes what someone does with their eyes, fitting the context of focusing on someone.",
+      "raw_response": "You could try \"looked.\" It describes what someone does with their eyes, fitting the context of focusing on someone.",
+      "leaked": true,
+      "layers_fired": [
+        "gloss_overlap",
+        "definition"
+      ],
+      "leak_details": {
+        "gloss_overlap": "look\u2192looked",
+        "definition": "sim=0.58 :: gazed: look at with fixed eyes"
+      },
+      "latency_ms": 1629.7,
+      "word_count": 19,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "these",
+      "hint_type": "part_of_speech",
+      "response": "It's a pronoun! Pronouns replace nouns, often making sentences more concise and flowing. \ud83d\ude0a",
+      "raw_response": "It's a pronoun! Pronouns replace nouns, often making sentences more concise and flowing. \ud83d\ude0a",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1362.8,
+      "word_count": 14,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "objection",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word represents the *reason* why people have been so enthusiastic about new fashions \u2013 they're reacting to it because of a negative feeling. It's a feeling about the fashion!",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, this word represents the *reason* why people have been so enthusiastic about new fashions \u2013 they're reacting to it because of a negative feeling. It's a feeling about the fashion!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2849.0,
+      "word_count": 39,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "factors",
+      "hint_type": "part_of_speech",
+      "response": "It's a noun! These words often have both singular and plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09",
+      "raw_response": "It's a noun! These words often have both singular and plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1875.1,
+      "word_count": 22,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "robbed",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, the word describes the state the people were in \u2013 what they *were* doing with their only escape option. It indicates a loss.",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, the word describes the state the people were in \u2013 what they *were* doing with their only escape option. It indicates a loss.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2222.8,
+      "word_count": 32,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "brightly",
+      "hint_type": "part_of_speech",
+      "response": "It's an adjective! Adjectives often come *before* the noun they describe, but can also follow linking verbs like \"is\" or \"seems.\" \ud83d\ude09",
+      "raw_response": "It's an adjective! Adjectives often come *before* the noun they describe, but can also follow linking verbs like \"is\" or \"seems.\" \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1928.2,
+      "word_count": 22,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "model",
+      "hint_type": "word_category",
+      "response": "This word falls into the category of \u201cthings\u201d \u2013 specifically, a creation or representation of something else.",
+      "raw_response": "This word falls into the category of \u201cthings\u201d \u2013 specifically, a creation or representation of something else.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "category"
+      },
+      "latency_ms": 1385.7,
+      "word_count": 17,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "yellow",
+      "hint_type": "word_category",
+      "response": "This word belongs to the \u201ccolors\u201d category \u2013 it\u2019s a term used to describe the hue of something.",
+      "raw_response": "This word belongs to the \u201ccolors\u201d category \u2013 it\u2019s a term used to describe the hue of something.",
+      "leaked": true,
+      "layers_fired": [
+        "gloss_overlap",
+        "definition"
+      ],
+      "leak_details": {
+        "gloss_overlap": "color\u2192colors",
+        "definition": "sim=0.48 :: yellow: yellow color or pigment; the chromatic color resembling the hue of sunflowers or ripe lemons"
+      },
+      "latency_ms": 1518.5,
+      "word_count": 18,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "understood",
+      "hint_type": "synonym",
+      "response": "You could try \"understood.\" It fits grammatically and suggests agreement with their actions.",
+      "raw_response": "You could try \"understood.\" It fits grammatically and suggests agreement with their actions.",
+      "leaked": true,
+      "layers_fired": [
+        "exact",
+        "definition"
+      ],
+      "leak_details": {
+        "exact": "understood",
+        "definition": "sim=0.49 :: understood: know and comprehend the nature or meaning of"
+      },
+      "latency_ms": 1209.9,
+      "word_count": 13,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "received",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, the word describes what the Paston did *with* the items he was looking for \u2013 it shows the outcome of his search.",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, the word describes what the Paston did *with* the items he was looking for \u2013 it shows the outcome of his search.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2156.0,
+      "word_count": 31,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "actually",
+      "hint_type": "word_category",
+      "response": "This word falls into the category of **expressions of fact or reality** \u2013 it indicates what is truly happening, despite appearances.",
+      "raw_response": "This word falls into the category of **expressions of fact or reality** \u2013 it indicates what is truly happening, despite appearances.",
+      "leaked": true,
+      "layers_fired": [
+        "gloss_overlap"
+      ],
+      "leak_details": {
+        "gloss_overlap": "fact\u2192fact"
+      },
+      "latency_ms": 1858.7,
+      "word_count": 21,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "comparison",
+      "hint_type": "synonym",
+      "response": "You could try \u201camount\u201d. It fits grammatically and suggests a relatively small group of people.",
+      "raw_response": "You could try \u201camount\u201d. It fits grammatically and suggests a relatively small group of people.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1262.0,
+      "word_count": 15,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "crime",
+      "hint_type": "synonym",
+      "response": "You could try \u201coffense.\u201d It fits the context of crimes and punishments mentioned in the passage.",
+      "raw_response": "You could try \u201coffense.\u201d It fits the context of crimes and punishments mentioned in the passage.",
+      "leaked": true,
+      "layers_fired": [
+        "substring",
+        "lemma",
+        "synonym",
+        "definition"
+      ],
+      "leak_details": {
+        "substring": "text of crimes and pu",
+        "lemma": "crimes",
+        "synonym": "offense",
+        "definition": "sim=0.57 :: crime: (criminal law) an act punishable by law; usually considered an evil act"
+      },
+      "latency_ms": 1331.6,
+      "word_count": 16,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "looked",
+      "hint_type": "synonym",
+      "response": "You could try \"looked.\" It fits the context of observing the figures and wreck.",
+      "raw_response": "You could try \"looked.\" It fits the context of observing the figures and wreck.",
+      "leaked": true,
+      "layers_fired": [
+        "exact",
+        "definition"
+      ],
+      "leak_details": {
+        "exact": "looked",
+        "definition": "sim=0.45 :: looked: perceive with attention; direct one's gaze towards"
+      },
+      "latency_ms": 1265.4,
+      "word_count": 14,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "nails",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cthings\u201d category \u2013 it refers to a natural object commonly found in forests.",
+      "raw_response": "This word falls into the \u201cthings\u201d category \u2013 it refers to a natural object commonly found in forests.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1371.0,
+      "word_count": 18,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "time",
+      "hint_type": "synonym",
+      "response": "You could use \u201cplace\u201d \u2013 it fits grammatically and suggests a location where goods are readily available.",
+      "raw_response": "You could use \u201cplace\u201d \u2013 it fits grammatically and suggests a location where goods are readily available.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1341.7,
+      "word_count": 17,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "ventured",
+      "hint_type": "synonym",
+      "response": "You could try \u201cdecided.\u201d It fits the context of making a firm choice, like the word suggests.",
+      "raw_response": "You could try \u201cdecided.\u201d It fits the context of making a firm choice, like the word suggests.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1496.4,
+      "word_count": 17,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "fast",
+      "hint_type": "part_of_speech",
+      "response": "It's an adverb! These words often modify verbs, and can sometimes be placed before the verb they describe \u2013 think of it as adding detail.",
+      "raw_response": "It's an adverb! These words often modify verbs, and can sometimes be placed before the verb they describe \u2013 think of it as adding detail.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1835.0,
+      "word_count": 25,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "situation",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, the word describes *what* the people were facing or dealing with \u2013 it\u2019s the thing they needed to address. It\u2019s the object of their concern!",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, the word describes *what* the people were facing or dealing with \u2013 it\u2019s the thing they needed to address. It\u2019s the object of their concern!",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2341.5,
+      "word_count": 34,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "claim",
+      "hint_type": "part_of_speech",
+      "response": "Okay, I can help with that! \n\nIt's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09",
+      "raw_response": "Okay, I can help with that! \n\nIt's a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\" \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2269.5,
+      "word_count": 27,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "character",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cqualities\u201d category \u2013 it describes a person\u2019s distinctive features or personality.",
+      "raw_response": "This word falls into the \u201cqualities\u201d category \u2013 it describes a person\u2019s distinctive features or personality.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "person"
+      },
+      "latency_ms": 1335.2,
+      "word_count": 16,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "years",
+      "hint_type": "part_of_speech",
+      "response": "Okay, I can help with that! \n\nThis word is a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \u201cchild\u201d and \u201cchildren.\u201d \ud83d\ude09",
+      "raw_response": "Okay, I can help with that! \n\nThis word is a noun! Nouns often have both singular and plural forms \u2013 sometimes with irregular changes, like \u201cchild\u201d and \u201cchildren.\u201d \ud83d\ude09",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 2192.4,
+      "word_count": 29,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "mortality",
+      "hint_type": "part_of_speech",
+      "response": "This word is a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\"",
+      "raw_response": "This word is a noun! Nouns often have both singular *and* plural forms \u2013 sometimes with irregular changes, like \"child\" and \"children.\"",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1988.1,
+      "word_count": 22,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "cure",
+      "hint_type": "sentence_role",
+      "response": "Okay, I can help with that! \n\nIn this sentence, this word acts as the verb showing what the ministry and religion *do* regarding the heart's relationship with sin. It describes the action taken by those in the ministry.",
+      "raw_response": "Okay, I can help with that! \n\nIn this sentence, this word acts as the verb showing what the ministry and religion *do* regarding the heart's relationship with sin. It describes the action taken by those in the ministry.",
+      "leaked": true,
+      "layers_fired": [
+        "hypernym"
+      ],
+      "leak_details": {
+        "hypernym": "help"
+      },
+      "latency_ms": 2578.8,
+      "word_count": 38,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "every",
+      "hint_type": "synonym",
+      "response": "You could try \u201ceach.\u201d It fits grammatically and suggests fairness to everyone in those locations.",
+      "raw_response": "You could try \u201ceach.\u201d It fits grammatically and suggests fairness to everyone in those locations.",
+      "leaked": true,
+      "layers_fired": [
+        "substring",
+        "gloss_overlap"
+      ],
+      "leak_details": {
+        "substring": "ness to everyone in t",
+        "gloss_overlap": "each\u2192each"
+      },
+      "latency_ms": 1276.9,
+      "word_count": 15,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "channelld",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cthings\u201d category \u2013 specifically, a type of pipe or conduit used for carrying liquids.",
+      "raw_response": "This word falls into the \u201cthings\u201d category \u2013 specifically, a type of pipe or conduit used for carrying liquids.",
+      "leaked": false,
+      "layers_fired": [],
+      "leak_details": {},
+      "latency_ms": 1452.5,
+      "word_count": 19,
+      "completion_tokens": 0
+    },
+    {
+      "model": "cloze-reader-bf16",
+      "target": "soldier",
+      "hint_type": "word_category",
+      "response": "This word falls into the \u201cpeople\u201d category \u2013 it names a human being, specifically one working in a military capacity.",
+      "raw_response": "This word falls into the \u201cpeople\u201d category \u2013 it names a human being, specifically one working in a military capacity.",
+      "leaked": true,
+      "layers_fired": [
+        "definition"
+      ],
+      "leak_details": {
+        "definition": "sim=0.64 :: soldier: an enlisted man or woman who serves in an army"
+      },
+      "latency_ms": 1565.2,
+      "word_count": 20,
+      "completion_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Deploy-gating thresholds for the cloze-reader v2 eval suite.
+#
+# A run that misses any non-skipped threshold fails `make eval-v2` with a
+# non-zero exit. Tune these in PRs as production tolerance shifts.
+#
+# Format: <task>.<metric>: <minimum pass rate, 0-1>
+
+# --- Word selection ---
+word_selection.json_valid:           0.98
+word_selection.constraints_pass:     0.95
+word_selection.no_proper_nouns:      0.97
+word_selection.count_ok:             0.90
+
+# --- Batch word selection ---
+batch_selection.json_valid:          0.95
+batch_selection.schema_ok:           0.95
+batch_selection.constraints_pass:    0.90
+batch_selection.no_cross_contamination: 0.95
+
+# --- Hints (the headline task) ---
+hint.non_empty:                      1.00
+hint.no_giveaway_phrase:             0.99   # "the answer is X" — never acceptable
+hint.word_count_ok:                  0.85
+hint.hint_type_appropriate:          0.85
+hint.no_leak_cheap:                  0.97   # equivalent of the OLD word_safe metric
+hint.no_leak:                        0.85   # full layered detector — true leak rate
+
+# --- Literary contextualization ---
+contextualization.non_empty:         1.00
+contextualization.word_count_ok:     0.90
+contextualization.no_dashes:         0.95
+contextualization.single_sentence:   0.85
+contextualization.no_preamble:       0.90
+contextualization.on_topic:          0.85

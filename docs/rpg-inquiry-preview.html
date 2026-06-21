@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloze Reader · Query Options Redesign Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* === EXISTING live-app tokens (preserved verbatim) === */
+    --aged-paper: #faf7f0;
+    --aged-paper-dark: #f5f1e8;
+    --aged-paper-light: #fefcf7;
+    --typewriter-ink: #2c2c2c;
+    --typewriter-ribbon: #8b5cf6;
+    --paper-shadow: rgba(0, 0, 0, 0.08);
+
+    /* === NEW tokens introduced by this redesign === */
+    --skill-tag-ink: #3a5a5e;
+    --skill-tag-bg: rgba(58, 90, 94, 0.06);
+    --skill-tag-bg-hover: rgba(58, 90, 94, 0.18);
+    --consulted-ink: #9a8f7a;
+    --consulted-bg: rgba(154, 143, 122, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--aged-paper);
+    color: var(--typewriter-ink);
+    line-height: 1.6;
+    font-size: 16px;
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.02) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.02) 0%, transparent 50%);
+    min-height: 100vh;
+    padding-bottom: 120px;
+  }
+
+  /* ============================================================ *
+   * Preview chrome (NOT part of the redesign — just the sandbox) *
+   * ============================================================ */
+  .preview-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(35, 35, 35, 0.97);
+    color: #f5f1e8;
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+    border-bottom: 2px solid #000;
+    font-size: 13px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  }
+  .preview-bar h1 {
+    margin: 0;
+    font-family: 'Special Elite', serif;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .preview-bar h1 .dim { color: #9a8f7a; }
+  .preview-bar .spacer { flex: 1; }
+  .ab-toggle {
+    display: flex;
+    border: 1px solid #f5f1e8; border-radius: 4px; overflow: hidden;
+  }
+  .ab-toggle button {
+    background: transparent; color: #f5f1e8;
+    border: none; padding: 6px 14px;
+    font-family: 'Special Elite', serif;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ab-toggle button.active { background: #f5f1e8; color: #2c2c2c; }
+  .ab-toggle button:hover:not(.active) { background: rgba(245, 241, 232, 0.15); }
+
+  .preview-note {
+    max-width: 900px;
+    margin: 28px auto 16px;
+    padding: 0 24px;
+    font-size: 13px; color: #6b665d; font-style: italic;
+  }
+  .preview-note code {
+    font-family: 'Special Elite', serif; color: var(--skill-tag-ink);
+    background: var(--skill-tag-bg); padding: 1px 5px; border-radius: 2px;
+    font-style: normal;
+  }
+
+  /* ============================================================ *
+   * Faux passage backdrop (so the modal feels in-situ)           *
+   * ============================================================ */
+  .passage-mock {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .paper-sheet {
+    background-color: var(--aged-paper-light);
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    box-shadow: 0 2px 8px var(--paper-shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .paper-sheet::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent, transparent 23px,
+      rgba(139, 92, 246, 0.03) 23px,
+      rgba(139, 92, 246, 0.03) 24px
+    );
+    pointer-events: none;
+  }
+  .biblio {
+    font-size: 0.85rem; color: #6b665d;
+    font-style: italic; margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .prose {
+    font-size: 1.125rem; line-height: 1.8;
+    color: var(--typewriter-ink);
+    position: relative; z-index: 1;
+  }
+  .cloze {
+    display: inline-block;
+    border-bottom: 2px dotted #000;
+    min-width: 5ch; text-align: center;
+    padding: 0 4px; margin: 0 1px;
+  }
+  .cloze.active {
+    background: rgba(245, 158, 11, 0.18);
+    border-bottom-color: #b45309;
+  }
+  .chat-icon {
+    display: inline-block;
+    margin-left: 2px;
+    width: 18px; height: 18px;
+    border: 1px solid var(--skill-tag-ink);
+    border-radius: 50%;
+    color: var(--skill-tag-ink);
+    background: var(--aged-paper-light);
+    text-align: center; line-height: 16px;
+    font-family: 'Special Elite', serif; font-size: 11px;
+    cursor: pointer;
+    vertical-align: super;
+    transition: all 0.15s;
+  }
+  .chat-icon:hover {
+    background: var(--skill-tag-ink); color: var(--aged-paper-light);
+  }
+
+  /* ============================================================ *
+   *                       THE MODAL                              *
+   * ============================================================ */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    animation: fade-in 0.2s ease-out;
+  }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--aged-paper-light);
+    border: 2px solid #000;
+    border-radius: 8px;
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.28),
+      0 4px 12px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    width: 100%; max-width: 540px; max-height: 80vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    animation: modal-rise 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes modal-rise {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent, transparent 23px,
+      rgba(0, 0, 0, 0.022) 23px,
+      rgba(0, 0, 0, 0.022) 24px
+    );
+    pointer-events: none; z-index: 0;
+  }
+
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.88);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.035), transparent);
+    position: relative; z-index: 1;
+  }
+  .modal-title {
+    font-family: 'Special Elite', serif;
+    font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase;
+    margin: 0; color: var(--typewriter-ink);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .modal-title .ordinal {
+    color: var(--skill-tag-ink); font-size: 13px; letter-spacing: 0.08em;
+  }
+  .modal-close {
+    background: none; border: none;
+    width: 30px; height: 30px;
+    cursor: pointer;
+    color: var(--typewriter-ink); opacity: 0.55;
+    transition: opacity 0.15s, transform 0.15s;
+    font-family: 'Special Elite', serif; font-size: 18px; line-height: 1;
+    border-radius: 4px;
+  }
+  .modal-close:hover { opacity: 1; background: rgba(0, 0, 0, 0.05); }
+  .modal-close:focus-visible {
+    outline: none; opacity: 1;
+    box-shadow: 0 0 0 2px var(--skill-tag-ink);
+  }
+
+  .transcript {
+    flex: 1; overflow-y: auto;
+    padding: 16px 20px 4px;
+    min-height: 180px; max-height: 320px;
+    position: relative; z-index: 1;
+  }
+  .transcript-empty {
+    text-align: center; color: #888;
+    font-size: 13px; font-style: italic;
+    padding: 24px 16px;
+  }
+
+  /* "You" / inquiry-prompt line in the transcript */
+  .you-line {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #6b665d;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .you-line .skill-prefix {
+    font-family: 'Special Elite', serif;
+    color: var(--skill-tag-ink);
+    background: var(--skill-tag-bg);
+    border: 1px solid var(--skill-tag-ink);
+    border-radius: 2px;
+    padding: 1px 6px;
+    font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* === The Cluemaster's dialogue response === */
+  .dialogue-response {
+    background: var(--aged-paper-dark);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-left: 3px solid var(--skill-tag-ink);
+    border-radius: 0 4px 4px 0;
+    padding: 12px 14px;
+    margin: 0 0 16px 14px;
+    font-size: 14px; line-height: 1.55;
+    color: var(--typewriter-ink);
+    animation: inquiry-reveal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+  .dialogue-response .speaker {
+    display: flex; align-items: baseline; gap: 8px;
+    font-family: 'Special Elite', serif;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--skill-tag-ink);
+    margin-bottom: 6px;
+  }
+  .dialogue-response .speaker .tag {
+    display: inline-block; padding: 1px 6px;
+    background: var(--skill-tag-bg);
+    border: 1px solid var(--skill-tag-ink);
+    border-radius: 2px; font-size: 10px;
+  }
+  .dialogue-response .body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  @keyframes inquiry-reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typing dots */
+  .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .typing span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--skill-tag-ink); opacity: 0.4;
+    animation: typing-bounce 1.4s infinite ease-in-out;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typing-bounce {
+    0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  /* ============================================================ *
+   *           INQUIRY PANEL — THE REDESIGNED OPTIONS              *
+   * ============================================================ */
+  .inquiry-panel {
+    padding: 14px 20px 18px;
+    border-top: 2px solid rgba(0, 0, 0, 0.88);
+    background: var(--aged-paper);
+    position: relative; z-index: 1;
+  }
+  .inquiry-heading {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 12px;
+    font-family: 'Special Elite', serif;
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--skill-tag-ink);
+  }
+  .inquiry-heading::before,
+  .inquiry-heading::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right,
+      transparent, rgba(58, 90, 94, 0.4), transparent);
+  }
+
+  .skill-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+
+  .skill-choice {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 18px 108px 1fr auto;
+    align-items: baseline;
+    gap: 10px;
+    background: var(--aged-paper-light);
+    border: 1.5px solid #000;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--typewriter-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    box-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.28),
+      0 3px 6px rgba(0, 0, 0, 0.06);
+    position: relative;
+  }
+  .skill-choice .chevron {
+    color: var(--skill-tag-ink); font-weight: bold;
+    font-family: 'Special Elite', serif;
+    transition: transform 0.2s ease;
+    line-height: 1;
+  }
+  .skill-choice .skill-tag {
+    font-family: 'Special Elite', serif;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--skill-tag-ink);
+    background: var(--skill-tag-bg);
+    border: 1px solid var(--skill-tag-ink);
+    border-radius: 2px;
+    padding: 3px 8px;
+    text-align: center;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+    justify-self: start;
+  }
+  .skill-choice .skill-action {
+    font-size: 14px;
+    color: var(--typewriter-ink);
+    line-height: 1.4;
+  }
+  .skill-choice::after {
+    content: '';
+    font-family: 'Special Elite', serif;
+    font-size: 10px; letter-spacing: 0.06em;
+    color: var(--consulted-ink);
+    white-space: nowrap;
+    transition: opacity 0.15s;
+    opacity: 0;
+  }
+
+  /* Hover (only when not consulted) */
+  .skill-choice:not(.used):hover {
+    background: rgba(245, 158, 11, 0.04);
+    transform: translateY(-1px);
+    box-shadow:
+      0 3px 0 rgba(0, 0, 0, 0.3),
+      0 5px 10px rgba(0, 0, 0, 0.1);
+  }
+  .skill-choice:not(.used):hover .chevron { transform: translateX(4px); }
+  .skill-choice:not(.used):hover .skill-tag {
+    background: var(--skill-tag-bg-hover);
+  }
+
+  /* Active (press) */
+  .skill-choice:not(.used):active {
+    transform: translateY(1px);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.28),
+      0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Focus */
+  .skill-choice:focus-visible {
+    outline: none;
+    box-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.28),
+      0 3px 6px rgba(0, 0, 0, 0.06),
+      0 0 0 3px rgba(58, 90, 94, 0.35);
+  }
+
+  /* === Consulted state === */
+  .skill-choice.used {
+    cursor: not-allowed;
+    background: var(--consulted-bg);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+  }
+  .skill-choice.used .chevron { color: var(--consulted-ink); }
+  .skill-choice.used .skill-tag {
+    color: var(--consulted-ink);
+    border-color: var(--consulted-ink);
+    background: transparent;
+  }
+  .skill-choice.used .skill-action {
+    color: var(--consulted-ink);
+    text-decoration: line-through;
+    text-decoration-color: var(--consulted-ink);
+    text-decoration-thickness: 1px;
+  }
+  .skill-choice.used::after {
+    content: '· consulted';
+    opacity: 1;
+  }
+
+  /* ============================================================ *
+   *  ORIGINAL DROPDOWN (for A/B comparison only — not redesigned) *
+   * ============================================================ */
+  .original-panel {
+    padding: 16px 20px 20px;
+    border-top: 1px solid #e5e7eb;
+    background: white;
+    position: relative; z-index: 1;
+  }
+  .original-panel .label {
+    font-size: 11px; color: #6b7280;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .original-panel select {
+    width: 100%; padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-family: inherit; font-size: 14px;
+    background: white;
+  }
+
+  /* ============================================================ *
+   *  STICKY FOOTER MOCK — must visually harmonize, not be edited  *
+   * ============================================================ */
+  .sticky-controls {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--aged-paper-light);
+    border-top: 2px solid #000;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    padding: 12px;
+    z-index: 40;
+    display: flex; justify-content: center;
+  }
+  .controls-inner {
+    display: flex; gap: 12px; align-items: center;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .controls-divider {
+    width: 1px; height: 24px; background: rgba(0, 0, 0, 0.2);
+  }
+  .typewriter-button {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-width: 100px; min-height: 36px;
+    padding: 8px 14px;
+    background-color: var(--aged-paper-dark);
+    color: var(--typewriter-ink);
+    border: 2px solid #000;
+    border-radius: 6px;
+    font-weight: 600; font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow:
+      0 3px 0 rgba(0, 0, 0, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  .typewriter-button:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+    box-shadow:
+      0 4px 0 rgba(0, 0, 0, 0.3),
+      0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+  .typewriter-button:active {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.3),
+      0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .leaderboard-footer-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    padding: 6px 10px; font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* ============================================================ *
+   *                     Mobile compaction                         *
+   * ============================================================ */
+  @media (max-width: 540px) {
+    .preview-bar h1 { font-size: 11px; }
+    .ab-toggle button { padding: 6px 10px; font-size: 10px; }
+    .passage-mock { padding: 0 12px; }
+    .paper-sheet { padding: 20px 18px; }
+    .prose { font-size: 1rem; }
+
+    .modal-backdrop { padding: 0; align-items: flex-end; }
+    .modal { max-width: 100%; border-radius: 8px 8px 0 0; max-height: 92vh; }
+
+    .skill-choice {
+      grid-template-columns: 16px 1fr;
+      grid-template-rows: auto auto;
+      column-gap: 10px; row-gap: 4px;
+      padding: 12px 14px;
+      min-height: 56px;
+    }
+    .skill-choice .chevron { grid-row: 1 / span 2; align-self: center; }
+    .skill-choice .skill-tag { grid-column: 2; grid-row: 1; }
+    .skill-choice .skill-action { grid-column: 2; grid-row: 2; }
+    .skill-choice::after { display: none; }
+    .skill-choice.used .skill-action::after {
+      content: ' · consulted';
+      font-family: 'Special Elite', serif;
+      font-size: 10px; letter-spacing: 0.06em;
+      color: var(--consulted-ink);
+      margin-left: 6px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .controls-inner { gap: 6px; }
+    .controls-divider { display: none; }
+    .typewriter-button {
+      min-width: 70px; font-size: 12px;
+      padding: 7px 10px;
+    }
+  }
+
+  /* Reduced motion: kill animations */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <h1>Query Options <span class="dim">·</span> Redesign Preview</h1>
+  <span class="spacer"></span>
+  <div class="ab-toggle" role="tablist" aria-label="Compare designs">
+    <button id="toggle-new" class="active" type="button" role="tab" aria-selected="true">Redesigned</button>
+    <button id="toggle-original" type="button" role="tab" aria-selected="false">Original</button>
+  </div>
+</div>
+
+<p class="preview-note">
+  Modal opened on <code>word #3</code> mid-passage. Click any skill check below to consult it; one option
+  (<code>[NATURE]</code>) is pre-marked as already consulted so the disabled/strikethrough state is visible
+  on load. The sticky footer renders the existing <code>typewriter-button</code> Skip so visual kinship can
+  be inspected. Toggle <em>Original</em> above to flip back to the current <code>&lt;select&gt;</code> dropdown
+  for direct comparison.
+</p>
+
+<div class="passage-mock">
+  <div class="paper-sheet">
+    <div class="biblio">Virginia Woolf — <em>Mrs Dalloway</em> · 1925</div>
+    <div class="prose">
+      Mrs. Dalloway said she would buy the flowers herself. For Lucy had her work cut out for her. The doors
+      would be taken off their hinges; Rumpelmayer's men were coming. And then, thought Clarissa Dalloway,
+      what a <span class="cloze">_____</span><span class="chat-icon" title="Word #1">?</span> morning—fresh
+      as if <span class="cloze">_____</span><span class="chat-icon" title="Word #2">?</span> to children on a
+      beach. What a <span class="cloze active">_____</span><span class="chat-icon" title="Word #3 (active)">?</span>!
+      What a plunge! For so it had always seemed to her, when, with a little squeak of the hinges, which she
+      could hear now, she had burst open the French windows and plunged at Bourton into the open air.
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">
+        INQUIRE <span class="ordinal">· word #3</span>
+      </h2>
+      <button class="modal-close" id="modal-close" aria-label="Close inquiry">✕</button>
+    </div>
+
+    <!-- Transcript: pre-seeded with one consulted exchange (matching the pre-marked ESSENCE choice) -->
+    <div class="transcript" id="transcript">
+      <div class="you-line">
+        <span class="skill-prefix">NATURE</span>
+        <span>Discern its kind.</span>
+      </div>
+      <div class="dialogue-response">
+        <div class="speaker">
+          <span>Cluemaster</span>
+          <span class="tag">NATURE</span>
+        </div>
+        <div class="body">
+          This word fits the &ldquo;qualities&rdquo; category &mdash; it describes how something feels or is
+          experienced, often with a sense of delight or admiration.
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ REDESIGNED inquiry panel ============ -->
+    <div class="inquiry-panel" id="inquiry-panel">
+      <div class="inquiry-heading">Skill Checks</div>
+      <ol class="skill-list" id="skill-list" role="menu">
+
+        <li>
+          <button class="skill-choice" type="button"
+                  data-type="part_of_speech" data-tag="GRAMMAR"
+                  data-action="Probe its function."
+                  data-response="It's a noun &mdash; these words name a thing, idea, or quality. Here it labels the very thing Clarissa is marvelling at.">
+            <span class="chevron" aria-hidden="true">&#9656;</span>
+            <span class="skill-tag">GRAMMAR</span>
+            <span class="skill-action">Probe its function.</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="skill-choice" type="button"
+                  data-type="sentence_role" data-tag="STRUCTURE"
+                  data-action="Trace its role."
+                  data-response="Here it&rsquo;s the object of an exclamation &mdash; Clarissa names the very thing she feels, calling it out aloud to herself.">
+            <span class="chevron" aria-hidden="true">&#9656;</span>
+            <span class="skill-tag">STRUCTURE</span>
+            <span class="skill-action">Trace its role.</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="skill-choice used" type="button"
+                  data-type="word_category" data-tag="NATURE"
+                  data-action="Discern its kind."
+                  aria-disabled="true">
+            <span class="chevron" aria-hidden="true">&#9656;</span>
+            <span class="skill-tag">NATURE</span>
+            <span class="skill-action">Discern its kind.</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="skill-choice" type="button"
+                  data-type="synonym" data-tag="LEXICON"
+                  data-action="Summon a kindred word."
+                  data-response="You could use &lsquo;delight&rsquo; here &mdash; it carries the same lift of feeling, the same admiration, as the original.">
+            <span class="chevron" aria-hidden="true">&#9656;</span>
+            <span class="skill-tag">LEXICON</span>
+            <span class="skill-action">Summon a kindred word.</span>
+          </button>
+        </li>
+
+      </ol>
+    </div>
+
+    <!-- ============ ORIGINAL dropdown (A/B toggle reveals this) ============ -->
+    <div class="original-panel" id="original-panel" hidden>
+      <div class="label">Current production &middot; &lt;select&gt; dropdown</div>
+      <select id="original-select">
+        <option value="">Select a question...</option>
+        <option value="part_of_speech">What is its part of speech?</option>
+        <option value="sentence_role">What role does it play in the sentence?</option>
+        <option value="word_category" disabled style="color: #9CA3AF;">Is it abstract or a person, place, or thing? &check;</option>
+        <option value="synonym">What is a synonym for this word?</option>
+      </select>
+    </div>
+
+  </div>
+</div>
+
+<!-- STICKY FOOTER MOCK — replicates index.html lines 56-76 verbatim in style -->
+<div class="sticky-controls">
+  <div class="controls-inner">
+    <button type="button" class="typewriter-button">Submit</button>
+    <button type="button" class="typewriter-button">Skip</button>
+    <button type="button" class="typewriter-button">Next Passage</button>
+    <div class="controls-divider"></div>
+    <button type="button" class="typewriter-button">Show Hints</button>
+    <div class="controls-divider"></div>
+    <button type="button" class="leaderboard-footer-btn" title="View leaderboard" aria-label="Leaderboard">&#127941;</button>
+  </div>
+</div>
+
+<script>
+  // === A/B toggle (preview chrome only — not part of the redesign) ===
+  const toggleNew  = document.getElementById('toggle-new');
+  const toggleOrig = document.getElementById('toggle-original');
+  const panelNew   = document.getElementById('inquiry-panel');
+  const panelOrig  = document.getElementById('original-panel');
+
+  function setVariant(which) {
+    if (which === 'new') {
+      toggleNew.classList.add('active');     toggleNew.setAttribute('aria-selected', 'true');
+      toggleOrig.classList.remove('active'); toggleOrig.setAttribute('aria-selected', 'false');
+      panelNew.hidden = false; panelOrig.hidden = true;
+    } else {
+      toggleOrig.classList.add('active');    toggleOrig.setAttribute('aria-selected', 'true');
+      toggleNew.classList.remove('active');  toggleNew.setAttribute('aria-selected', 'false');
+      panelOrig.hidden = false; panelNew.hidden = true;
+    }
+  }
+  toggleNew.addEventListener('click',  function () { setVariant('new'); });
+  toggleOrig.addEventListener('click', function () { setVariant('original'); });
+
+  // === Safe DOM builders (no innerHTML) ===
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const k in attrs) {
+        if (k === 'class') node.className = attrs[k];
+        else if (k === 'text') node.textContent = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      }
+    }
+    if (children) {
+      for (let i = 0; i < children.length; i++) {
+        if (children[i] != null) node.appendChild(children[i]);
+      }
+    }
+    return node;
+  }
+
+  function buildYouLine(tag, action) {
+    return el('div', { class: 'you-line' }, [
+      el('span', { class: 'skill-prefix', text: tag }),
+      el('span', { text: action })
+    ]);
+  }
+
+  function buildDialogueResponse(tag) {
+    const speaker = el('div', { class: 'speaker' }, [
+      el('span', { text: 'Cluemaster' }),
+      el('span', { class: 'tag', text: tag })
+    ]);
+    const typing = el('span', { class: 'typing' }, [
+      el('span'), el('span'), el('span')
+    ]);
+    const body = el('div', { class: 'body' }, [typing]);
+    return el('div', { class: 'dialogue-response' }, [speaker, body]);
+  }
+
+  // === Skill-choice click handler (mocks the consult flow) ===
+  const transcript = document.getElementById('transcript');
+
+  document.querySelectorAll('.skill-choice').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('used')) return;
+
+      const tag      = btn.dataset.tag;
+      const action   = btn.dataset.action;
+      const response = btn.dataset.response;
+
+      // 1. Optimistic: mark consulted immediately
+      btn.classList.add('used');
+      btn.setAttribute('aria-disabled', 'true');
+
+      // 2. Append the "You" line
+      transcript.appendChild(buildYouLine(tag, action));
+
+      // 3. Append the response wrapper with typing dots
+      const respWrap = buildDialogueResponse(tag);
+      transcript.appendChild(respWrap);
+      transcript.scrollTop = transcript.scrollHeight;
+
+      // 4. After 700ms, swap typing dots for the canned response text
+      setTimeout(function () {
+        const body = respWrap.querySelector('.body');
+        body.textContent = response;
+        transcript.scrollTop = transcript.scrollHeight;
+      }, 700);
+    });
+  });
+
+  // === Modal close — ESC + button (mock; in-app this fires closeChat) ===
+  function closeModal() { document.getElementById('modal').style.display = 'none'; }
+  function openModal()  { document.getElementById('modal').style.display = 'flex'; }
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+  });
+  // Re-open via clicking any chat-icon in the mock passage
+  document.querySelectorAll('.chat-icon').forEach(function (icon) {
+    icon.addEventListener('click', openModal);
+  });
+  // Click backdrop to close (matches existing chatInterface.js behavior)
+  document.getElementById('modal').addEventListener('click', function (e) {
+    if (e.target.id === 'modal') closeModal();
+  });
+</script>
+
+</body>
+</html>

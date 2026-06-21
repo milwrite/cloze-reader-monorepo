@@ -1,0 +1,21 @@
+# Model artifacts (hardlinked from the workbench; tracked locally but not in git)
+finetune/cloze_reader_gguf/
+finetune/cloze_reader_merged/
+finetune/cloze_reader_checkpoints/
+finetune/cloze_reader_checkpoints_cycle*/
+finetune/cloze_reader_lora/
+finetune/cloze_reader_lora_cycle*/
+finetune/training_data/
+
+# Build / cache / runtime
+finetune/unsloth_compiled_cache/
+finetune/.pytest_cache/
+finetune/logs/
+finetune/__pycache__/
+finetune/**/__pycache__/
+app/node_modules/
+**/.DS_Store
+
+# Secrets
+**/.env
+**/.env.local

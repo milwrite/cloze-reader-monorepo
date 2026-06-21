@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs (kept at parent dir; activate via ../unsloth_env/bin/activate)
+unsloth_env/
+.venv/
+venv/
+
+# Build/compile caches
+unsloth_compiled_cache/
+
+# Model weights — too large for git, regenerable from training scripts.
+# LoRA adapters live on Hugging Face: hf.co/milwright/cloze-reader-qwen3.5-0.8b-lora
+cloze_reader_lora/
+cloze_reader_merged/
+cloze_reader_gguf/
+cloze_reader_checkpoints/
+
+# Training data — large (270M), reproducible via generate_training_data.py.
+# Comment this line out if you want to track a frozen evaluation snapshot.
+training_data/
+
+# Logs
+*.log
+
+# Editor/OS scratch
+.DS_Store
+.idea/
+.vscode/
+*.swp
